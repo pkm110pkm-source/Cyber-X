@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CyberX - AI MLM Ecosystem</title>
+    
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CYBERX THEME CSS --- */
+        :root {
+            --bg-dark: #050b14;         /* Almost Black */
+            --bg-card: #0f172a;         /* Dark Navy */
+            --neon-cyan: #00f3ff;       /* Cyber Blue */
+            --neon-gold: #ffd700;       /* Premium Gold */
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --glass-bg: rgba(30, 41, 59, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* Mobile Container */
+        .app-container {
+            width: 100%;
+            max-width: 450px;
+            background: var(--bg-dark);
+            position: relative;
+            padding-bottom: 90px; /* Footer ke liye jagah */
+            overflow-x: hidden;
+        }
+
+        /* 1. TOP HEADER */
+        .header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 11, 20, 0.9);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid var(--neon-cyan);
+            background: #1e293b;
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            font-weight: bold;
+            color: var(--neon-cyan);
+            font-size: 18px;
+        }
+        .user-details h3 {
+            margin: 0;
+            font-size: 18px;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+        .user-details span {
+            font-size: 12px;
+            color: var(--neon-cyan);
+            font-weight: 600;
+        }
+        .header-icons i {
+            font-size: 20px;
+            margin-left: 15px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .header-icons i:hover { color: var(--neon-cyan); }
+
+        /* 2. BALANCE CARD (GLASSMORPHISM) */
+        .balance-wrapper { padding: 20px; }
+        
+        .balance-card {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.15), rgba(59, 130, 246, 0.05));
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.15);
+            backdrop-filter: blur(5px);
+        }
+        
+        /* Glow Effect inside card */
+        .balance-card::before {
+            content: '';
+            position: absolute;
+            top: -50px; right: -50px;
+            width: 100px; height: 100px;
+            background: var(--neon-cyan);
+            filter: blur(60px);
+            opacity: 0.4;
+        }
+
+        .balance-label { font-size: 14px; color: var(--text-muted); letter-spacing: 1px; }
+        .balance-amount {
+            font-size: 42px;
+            font-weight: 700;
+            margin: 10px 0;
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+        .status-pill {
+            background: rgba(0, 255, 136, 0.15);
+            color: #00ff88;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* 3. ACTION GRID */
+        .action-grid {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            margin-bottom: 25px;
+        }
+        .action-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            width: 22%;
+            cursor: pointer;
+        }
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            background: var(--bg-card);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--neon-cyan);
+            border: 1px solid var(--glass-border);
+            transition: 0.2s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .action-item:active .icon-box { transform: scale(0.95); border-color: var(--neon-cyan); }
+        .action-label { font-size: 13px; color: var(--text-muted); font-weight: 600; }
+
+        /* 4. AI PULSE BAR */
+        .ai-section { padding: 0 20px 25px 20px; }
+        .ai-bar {
+            background: linear-gradient(90deg, #0f172a, #1e293b);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .ai-bar:active { border-color: var(--neon-cyan); }
+        
+        .ai-pulse-dot {
+            width: 10px; height: 10px;
+            background: var(--neon-cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--neon-cyan);
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .ai-text {
+            color: var(--text-muted);
+            font-size: 14px;
+            flex-grow: 1;
+        }
+        .ai-icon { color: var(--neon-cyan); font-size: 18px; }
+
+        /* 5. ASSETS LIST */
+        .list-section {
+            background: var(--bg-card);
+            border-top-left-radius: 30px;
+            border-top-right-radius: 30px;
+            padding: 25px 20px 100px 20px; 
+            min-height: 400px;
+            border-top: 1px solid var(--glass-border);
+        }
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text-main);
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .asset-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: rgba(5, 11, 20, 0.5);
+            border-radius: 16px;
+            margin-bottom: 12px;
+            border: 1px solid transparent;
+        }
+        .asset-item:active { border-color: var(--glass-border); }
+
+        .asset-left { display: flex; gap: 12px; align-items: center; }
+        .token-icon {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px;
+        }
+        .token-name { font-weight: 700; font-size: 15px; display: block; }
+        .token-sub { font-size: 12px; color: var(--text-muted); }
+        
+        .asset-right { text-align: right; }
+        .token-value { font-weight: 700; font-size: 15px; display: block; }
+        .token-eq { font-size: 12px; color: var(--text-muted); }
+
+        /* 6. BOTTOM NAVIGATION (CYBER STYLE) */
+        .bottom-nav {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 400px;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--text-muted);
+            font-size: 10px;
+            cursor: pointer;
+            width: 50px;
+            transition: 0.3s;
+        }
+        .nav-item i { font-size: 18px; margin-bottom: 2px; }
+        .nav-item.active { color: var(--neon-cyan); }
+        .nav-item.active i { text-shadow: 0 0 10px var(--neon-cyan); }
+
+        /* CENTER AI BUTTON */
+        .nav-center {
+            width: 55px; height: 55px;
+            background: var(--neon-cyan);
+            border-radius: 50%;
+            margin-top: -35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
+            border: 4px solid var(--bg-dark);
+            color: #000;
+            font-size: 24px;
+            cursor: pointer;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* TOAST NOTIFICATION */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: var(--bg-card);
+            color: #fff;
+            text-align: center;
+            border-radius: 8px;
+            padding: 12px;
+            position: fixed;
+            z-index: 2000;
+            left: 50%;
+            bottom: 100px;
+            transform: translateX(-50%);
+            font-size: 14px;
+            border: 1px solid var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.2);
+        }
+        #toast.show { visibility: visible; animation: fadein 0.5s, fadeout 0.5s 2.5s; }
+        @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 100px; opacity: 1;} }
+        @keyframes fadeout { from {bottom: 100px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+
+    </style>
+</head>
+<body>
+
+    <div id="toast">Alert Message</div>
+
+    <div class="app-container">
+        
+        <div class="header">
+            <div class="user-profile">
+                <div class="user-avatar" id="userAvatar">U</div> 
+                <div class="user-details">
+                    <h3 id="userName">User</h3>
+                    <span>Verified Partner ✅</span>
+                </div>
+            </div>
+            <div class="header-icons">
+                <i class="fa-solid fa-gem" style="color: var(--neon-gold);"></i>
+                <i class="fa-solid fa-gear" onclick="showToast('Settings Locked')"></i>
+            </div>
+        </div>
+
+        <div class="balance-wrapper">
+            <div class="balance-card">
+                <div class="balance-label">TOTAL LIFETIME EARNINGS</div>
+                <div class="balance-amount">$ 0.00</div>
+                <div class="status-pill">
+                    <i class="fa-solid fa-bolt"></i> Active ID
+                </div>
+            </div>
+        </div>
+
+        <div class="action-grid">
+            <div class="action-item" onclick="showToast('Opening Deposit Gateway...')">
+                <div class="icon-box"><i class="fa-solid fa-arrow-down"></i></div>
+                <span class="action-label">Deposit</span>
+            </div>
+            <div class="action-item" onclick="showToast('Balance is 0!')">
+                <div class="icon-box"><i class="fa-solid fa-arrow-up"></i></div>
+                <span class="action-label">Withdraw</span>
+            </div>
+            <div class="action-item" onclick="showToast('Link Copied to Clipboard!')">
+                <div class="icon-box"><i class="fa-solid fa-link"></i></div>
+                <span class="action-label">Invite</span>
+            </div>
+            <div class="action-item" onclick="showToast('Loading Team Data...')">
+                <div class="icon-box"><i class="fa-solid fa-users"></i></div>
+                <span class="action-label">Team</span>
+            </div>
+        </div>
+
+        <div class="ai-section">
+            <div class="ai-bar" onclick="showToast('Connecting to Gemini AI...')">
+                <div class="ai-pulse-dot"></div>
+                <span class="ai-text">Ask Gemini: How to start earning?</span>
+                <i class="fa-solid fa-robot ai-icon"></i>
+            </div>
+        </div>
+
+        <div class="list-section">
+            <div class="section-title">
+                <span>My Assets</span>
+                <span style="color: var(--neon-cyan); font-size: 14px;">View All</span>
+            </div>
+
+            <div class="asset-item">
+                <div class="asset-left">
+                    <div class="token-icon" style="background: rgba(0, 255, 136, 0.1); color: #00ff88;">
+                        <i class="fa-solid fa-dollar-sign"></i>
+                    </div>
+                    <div>
+                        <span class="token-name">USDT</span>
+                        <span class="token-sub">TRC20 Wallet</span>
+                    </div>
+                </div>
+                <div class="asset-right">
+                    <span class="token-value">0.00</span>
+                    <span class="token-eq">$0.00</span>
+                </div>
+            </div>
+
+            <div class="asset-item">
+                <div class="asset-left">
+                    <div class="token-icon" style="background: rgba(255, 215, 0, 0.1); color: #ffd700;">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <div>
+                        <span class="token-name">Cyber Points</span>
+                        <span class="token-sub">Reward Token</span>
+                    </div>
+                </div>
+                <div class="asset-right">
+                    <span class="token-value">150</span>
+                    <span class="token-eq">Level 1</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="setActive(this)">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </div>
+        <div class="nav-item" onclick="setActive(this)">
+            <i class="fa-solid fa-box-open"></i>
+            <span>Vault</span>
+        </div>
+        
+        <div class="nav-center" onclick="showToast('AI Hub Activated')">
+            <i class="fa-solid fa-robot"></i>
+        </div>
+
+        <div class="nav-item" onclick="setActive(this)">
+            <i class="fa-solid fa-users"></i>
+            <span>Team</span>
+        </div>
+        <div class="nav-item" onclick="setActive(this)">
+            <i class="fa-solid fa-wallet"></i>
+            <span>Wallet</span>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. TELEGRAM SETUP ---
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand(); // Full screen
+        
+        // --- 2. USER DATA FETCH ---
+        // Agar Telegram se khula hai, to user ka naam uthao
+        if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+            const user = tg.initDataUnsafe.user;
+            document.getElementById('userName').innerText = user.first_name;
+            // Avatar me naam ka pehla letter
+            if(user.first_name) {
+                document.getElementById('userAvatar').innerText = user.first_name.charAt(0);
+            }
+        }
+
+        // --- 3. FUNCTIONS ---
+        function showToast(msg) {
+            var x = document.getElementById("toast");
+            x.innerText = msg;
+            x.className = "show";
+            setTimeout(function(){ x.className = x.className.replace("show", ""); }, 3000);
+        }
+
+        function setActive(element) {
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
